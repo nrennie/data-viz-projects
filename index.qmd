@@ -82,12 +82,17 @@ Summary of my most used R functions and packages in [TidyTuesday visualisations]
 
 ::: {.grid}
 
-::: {.g-col-12 .g-col-md-6}
+::: {.g-col-12 .g-col-md-4}
 ![](tidytuesday-wrapped/images/tidytuesday-wrapped-2023.png){width="100%" fig-alt=""}
 :::
 
-::: {.g-col-12 .g-col-md-6}
+::: {.g-col-12 .g-col-md-4}
 ![](tidytuesday-wrapped/images/tidytuesday-wrapped-2022.png){width="100%" fig-alt=""}
+:::
+
+::: {.g-col-12 .g-col-md-4}
+![](tidytuesday-wrapped/images/tidytuesday-wrapped-2026.png){width="100%" fig-alt=""}
+
 :::
 
 :::
