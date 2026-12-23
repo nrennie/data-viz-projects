@@ -39,11 +39,12 @@ social <- nrBrand::social_caption(
   bg_colour = bg_col,
   icon_colour = text_col,
   font_colour = text_col,
-  font_family = body_font
+  font_family = body_font,
+  mastodon = NA
 )
 title <- "From now on, there's a little more light each day"
 st <- "Sunset and sunrise times for Edinburgh, UK between Summer Solstice 2026 and Summer Solstice 2027."
-cap <- source_caption(source = "sunrise-sunset.org", graphic = social, sep = " | ")
+cap <- source_caption(source = "sunrise-sunset.org", graphic = social)
 
 
 # Annotations -------------------------------------------------------------
@@ -83,14 +84,16 @@ ggplot() +
   ) +
   geom_textbox(
     data = data.frame(
-      x = ws$Date, y = as_hms("21:00:00"),
+      x = ws$Date, y = as_hms("03:00:00"),
       label = glue("**Winter Solstice**<br>{format(ws$Date, '%d %B %Y')}<br>{ws$Hours} hours of daylight")
     ),
     mapping = aes(x = x, y = y, label = label),
     colour = text_col,
     box.colour = "transparent",
     fill = "transparent",
-    hjust = 0
+    hjust = 0,
+    size = 3,
+    maxwidth = 0.5
   ) +
   scale_x_date() +
   scale_y_reverse(
@@ -143,7 +146,7 @@ ggplot() +
     )
   ) +
   canvas(
-    width = 7, height = 5,
+    width = 3, height = 3 * (16/9),
     units = "in", bg = bg_col,
     dpi = 300
   ) -> p
@@ -153,5 +156,5 @@ ggplot() +
 
 save_ggplot(
   plot = p,
-  file = "daylight/daylight.png"
+  file = "daylight/daylight_mobile.png"
 )
